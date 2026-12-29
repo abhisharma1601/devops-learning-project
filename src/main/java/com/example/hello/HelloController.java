@@ -9,6 +9,6 @@ public class HelloController {
 
     @GetMapping(value = "/hello", produces = MediaType.TEXT_PLAIN_VALUE)
     public String hello() {
-        return "Hello, world!";
+        return "Hello, world! B";
     }
 }
