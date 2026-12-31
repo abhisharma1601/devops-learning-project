@@ -2,6 +2,8 @@ version: '3.8'
 
 services:
   app:
+    cpus: 1.0
+    mem_limit: 768m
     depends_on:
       postgres:
         condition: service_healthy
@@ -23,6 +25,8 @@ services:
 
   postgres:
     image: postgres:19
+    cpus: 0.5
+    mem_limit: 512m
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
