@@ -8,6 +8,8 @@ services:
       postgres:
         condition: service_healthy
     build: .
+    tags:
+      - latest
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${DB_NAME}
       SPRING_DATASOURCE_USERNAME: ${DB_USER}
@@ -17,7 +19,7 @@ services:
     ports:
       - "8090:8080"
     healthcheck:
-      test: ["CMD", "sh", "-c", "status=$$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:8080/products) && [ \"$$status\" = 200 ]"]
+      test: ["CMD", "sh", "-c", "status=$$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:8080/actuator/health) && [ \"$$status\" = 200 ]"]
       interval: 5s
       timeout: 30s
       retries: 5
